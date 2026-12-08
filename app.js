@@ -1,309 +1,461 @@
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
-  // 1. แอนิเมชันหิมะตกและดวงดาวบน Canvas
+  // 1. สคริปต์โค้ดท่อนเพลง Snowman — Sia (จัดรูปแบบเหมือนหน้าจอเขียนโค้ด)
   // ==========================================================================
-  const canvas = document.getElementById('snowCanvas');
-  const ctx = canvas.getContext('2d');
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
-
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
-
-  const snowflakes = Array.from({ length: 95 }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    r: 1.4 + Math.random() * 3.4,
-    speedY: 0.6 + Math.random() * 1.4,
-    drift: Math.random() * Math.PI * 2,
-    alpha: 0.45 + Math.random() * 0.55
-  }));
-
-  const stars = Array.from({ length: 45 }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * (height * 0.65),
-    r: 0.8 + Math.random() * 1.6,
-    phase: Math.random() * Math.PI * 2
-  }));
-
-  function renderWinterScene() {
-    ctx.clearRect(0, 0, width, height);
-
-    // วาดดวงดาวระยิบระยับ
-    stars.forEach(star => {
-      star.phase += 0.03;
-      const opacity = 0.35 + Math.abs(Math.sin(star.phase)) * 0.65;
-      ctx.beginPath();
-      ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(254, 249, 195, ${opacity})`;
-      ctx.fill();
-    });
-
-    // วาดเกล็ดหิมะ
-    snowflakes.forEach(flake => {
-      flake.drift += 0.015;
-      flake.y += flake.speedY;
-      flake.x += Math.sin(flake.drift) * 0.6;
-
-      if (flake.y > height + 10) {
-        flake.y = -10;
-        flake.x = Math.random() * width;
-      }
-
-      ctx.beginPath();
-      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${flake.alpha})`;
-      ctx.fill();
-    });
-
-    requestAnimationFrame(renderWinterScene);
-  }
-  renderWinterScene();
+  const codeScriptLines = [
+    {
+      duration: 900,
+      tokens: [
+        { t: 'async function ', c: 'tok-kw' },
+        { t: 'mrsSnow', c: 'tok-fn' },
+        { t: '(', c: 'tok-punct' },
+        { t: 'you', c: 'tok-obj' },
+        { t: ') {', c: 'tok-punct' }
+      ]
+    },
+    {
+      // "I want you to know that I'm never leaving"
+      duration: 2850,
+      zoom: true,
+      tokens: [
+        { t: '  ', c: 'tok-punct' },
+        { t: 'i', c: 'tok-obj' },
+        { t: '.', c: 'tok-punct' },
+        { t: 'want', c: 'tok-method' },
+        { t: '(', c: 'tok-punct' },
+        { t: 'you', c: 'tok-obj' },
+        { t: ').', c: 'tok-punct' },
+        { t: 'toKnow', c: 'tok-method' },
+        { t: '(', c: 'tok-punct' },
+        { t: '"that I\'m never leaving"', c: 'tok-str' },
+        { t: ');', c: 'tok-punct' }
+      ]
+    },
+    {
+      // "'Cause I'm Mrs. Snow, 'til death we'll be freezing"
+      duration: 2950,
+      autocomplete: ['freezing', 'forever', 'seasons'],
+      tokens: [
+        { t: '  ', c: 'tok-punct' },
+        { t: '// \'Cause I\'m Mrs. Snow, \'til death we\'ll be ', c: 'tok-comment' },
+        { t: 'freezing', c: 'tok-comment squiggly' }
+      ]
+    },
+    {
+      // "Yeah, you are my home, my home for all seasons"
+      duration: 2950,
+      zoom: true,
+      tokens: [
+        { t: '  ', c: 'tok-punct' },
+        { t: 'you', c: 'tok-obj' },
+        { t: '.', c: 'tok-punct' },
+        { t: 'are', c: 'tok-method' },
+        { t: '(', c: 'tok-punct' },
+        { t: '"my home"', c: 'tok-str' },
+        { t: ').', c: 'tok-punct' },
+        { t: 'forAll', c: 'tok-method' },
+        { t: '(', c: 'tok-punct' },
+        { t: '"seasons"', c: 'tok-str' },
+        { t: ');', c: 'tok-punct' }
+      ]
+    },
+    {
+      // "So come on, let's go"
+      duration: 1850,
+      zoom: false,
+      tokens: [
+        { t: '  ', c: 'tok-punct' },
+        { t: 'so', c: 'tok-kw' },
+        { t: '(', c: 'tok-punct' },
+        { t: 'comeOn', c: 'tok-fn' },
+        { t: '.', c: 'tok-punct' },
+        { t: 'letsGo', c: 'tok-method' },
+        { t: '());', c: 'tok-punct' }
+      ]
+    },
+    {
+      // "Let's go below zero, and hide from the sun"
+      duration: 2950,
+      zoom: true,
+      tokens: [
+        { t: '  ', c: 'tok-punct' },
+        { t: 'lets', c: 'tok-obj' },
+        { t: '.', c: 'tok-punct' },
+        { t: 'go', c: 'tok-method' },
+        { t: '(', c: 'tok-punct' },
+        { t: '"below zero"', c: 'tok-str' },
+        { t: ').', c: 'tok-punct' },
+        { t: 'hideFrom', c: 'tok-method' },
+        { t: '(', c: 'tok-punct' },
+        { t: '"the sun"', c: 'tok-str' },
+        { t: ');', c: 'tok-punct' }
+      ]
+    },
+    {
+      // "I'll love you forever, oh, we'll have some fun"
+      duration: 2950,
+      autocomplete: ['forever', 'happily', 'together'],
+      tokens: [
+        { t: '  ', c: 'tok-punct' },
+        { t: 'i', c: 'tok-obj' },
+        { t: '.', c: 'tok-punct' },
+        { t: 'love', c: 'tok-method' },
+        { t: '(', c: 'tok-punct' },
+        { t: 'you', c: 'tok-obj' },
+        { t: ', ', c: 'tok-punct' },
+        { t: '"forever"', c: 'tok-str' },
+        { t: ').', c: 'tok-punct' },
+        { t: 'have', c: 'tok-method' },
+        { t: '(', c: 'tok-punct' },
+        { t: '"some fun"', c: 'tok-str' },
+        { t: ');', c: 'tok-punct' }
+      ]
+    },
+    {
+      // "Yes, let's hit the North Pole and live happily"
+      duration: 2950,
+      zoom: true,
+      tokens: [
+        { t: '  ', c: 'tok-punct' },
+        { t: 'we', c: 'tok-obj' },
+        { t: '.', c: 'tok-punct' },
+        { t: 'hit', c: 'tok-method' },
+        { t: '(', c: 'tok-punct' },
+        { t: '"the North Pole"', c: 'tok-str' },
+        { t: ').', c: 'tok-punct' },
+        { t: 'live', c: 'tok-method' },
+        { t: '(', c: 'tok-punct' },
+        { t: '"happily"', c: 'tok-str' },
+        { t: ');', c: 'tok-punct' }
+      ]
+    },
+    {
+      // "Please don't cry no tears now, it's Christmas, baby"
+      duration: 3200,
+      zoom: false,
+      tokens: [
+        { t: '  ', c: 'tok-punct' },
+        { t: 'return ', c: 'tok-kw' },
+        { t: 'dontCry', c: 'tok-fn' },
+        { t: '(', c: 'tok-punct' },
+        { t: '"no tears now, it\'s Christmas, baby"', c: 'tok-str squiggly' },
+        { t: ');', c: 'tok-punct' }
+      ]
+    },
+    {
+      duration: 600,
+      tokens: [
+        { t: '}', c: 'tok-punct' }
+      ]
+    }
+  ];
 
   // ==========================================================================
-  // 2. เอนจินเสียงเปียโนอุ่น + กล่องดนตรีฤดูหนาว (Snowman — Sia Chorus)
+  // 2. เอนจินเสียงเปียโนอุ่น + จังหวะเพลง Snowman — Sia (Verse / Pre-Chorus)
   // ==========================================================================
   let audioCtx = null;
   let masterVol = 1.0;
 
   function ensureAudio() {
     if (!audioCtx) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContextClass();
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
     }
     if (audioCtx.state === 'suspended') {
       audioCtx.resume();
     }
   }
 
-  function playWinterPianoNote(freq, durationSec = 0.75, chordFreqs = []) {
+  function playPianoNote(freq, durSec = 0.65, chordFreqs = []) {
     if (!freq || masterVol <= 0) return;
     ensureAudio();
     const now = audioCtx.currentTime;
 
-    // เสียงทำนองหลัก (เปียโน + กระดิ่งคริสตัล)
-    const oscMain = audioCtx.createOscillator();
-    const oscChime = audioCtx.createOscillator();
-    oscMain.type = 'triangle';
-    oscChime.type = 'sine';
+    const osc = audioCtx.createOscillator();
+    const bell = audioCtx.createOscillator();
+    osc.type = 'triangle';
+    bell.type = 'sine';
 
-    oscMain.frequency.setValueAtTime(freq, now);
-    oscChime.frequency.setValueAtTime(freq * 2, now);
+    osc.frequency.setValueAtTime(freq, now);
+    bell.frequency.setValueAtTime(freq * 2, now);
 
-    const chimeGain = audioCtx.createGain();
-    chimeGain.gain.setValueAtTime(0.08 * masterVol, now);
-    chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+    const bellGain = audioCtx.createGain();
+    bellGain.gain.setValueAtTime(0.06 * masterVol, now);
+    bellGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
 
-    const mainGain = audioCtx.createGain();
-    mainGain.gain.setValueAtTime(0.0001, now);
-    mainGain.gain.linearRampToValueAtTime(0.28 * masterVol, now + 0.02);
-    mainGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.24 * masterVol, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
 
-    oscMain.connect(mainGain);
-    oscChime.connect(chimeGain);
-    chimeGain.connect(mainGain);
-    mainGain.connect(audioCtx.destination);
+    osc.connect(gain);
+    bell.connect(bellGain);
+    bellGain.connect(gain);
+    gain.connect(audioCtx.destination);
 
-    oscMain.start(now);
-    oscChime.start(now);
-    oscMain.stop(now + durationSec + 0.05);
-    oscChime.stop(now + durationSec + 0.05);
+    osc.start(now);
+    bell.start(now);
+    osc.stop(now + durSec + 0.04);
+    bell.stop(now + durSec + 0.04);
 
-    // เสียงคอร์ดรองพื้นอุ่นๆ
     chordFreqs.forEach(cFreq => {
-      const padOsc = audioCtx.createOscillator();
-      padOsc.type = 'sine';
-      padOsc.frequency.setValueAtTime(cFreq, now);
+      const pad = audioCtx.createOscillator();
+      pad.type = 'sine';
+      pad.frequency.setValueAtTime(cFreq, now);
 
       const padGain = audioCtx.createGain();
       padGain.gain.setValueAtTime(0.0001, now);
-      padGain.gain.linearRampToValueAtTime(0.075 * masterVol, now + 0.06);
-      padGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 1.4);
+      padGain.gain.linearRampToValueAtTime(0.07 * masterVol, now + 0.05);
+      padGain.gain.exponentialRampToValueAtTime(0.0001, now + durSec * 1.4);
 
-      padOsc.connect(padGain);
+      pad.connect(padGain);
       padGain.connect(audioCtx.destination);
-      padOsc.start(now);
-      padOsc.stop(now + durationSec * 1.45);
+      pad.start(now);
+      pad.stop(now + durSec * 1.45);
     });
   }
 
-  const volumeSlider = document.getElementById('volumeSlider');
-  const volLabel = document.getElementById('volLabel');
-  const volIcon = document.getElementById('volIcon');
+  // เสียงเคาะคีย์บอร์ดเบาๆ ตอนพิมพ์ตัวอักษร
+  function playKeyClick() {
+    if (masterVol <= 0) return;
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(900 + Math.random() * 250, now);
+    gain.gain.setValueAtTime(0.018 * masterVol, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.03);
+  }
 
-  volumeSlider.addEventListener('input', (e) => {
-    const val = parseInt(e.target.value, 10);
-    volLabel.textContent = `${val}%`;
-    volIcon.textContent = val === 0 ? '🔇' : val < 50 ? '🔉' : '🔊';
-    masterVol = Math.max(0, Math.min(1.5, val / 100));
-  });
+  // โน้ตทำนองท่อน "I want you to know that I'm never leaving..."
+  const melodyTimeline = [
+    // I want you to know that I'm never leaving
+    { f: 415.30, ms: 260, chord: [138.59, 277.18, 349.23] },
+    { f: 466.16, ms: 260 },
+    { f: 554.37, ms: 340 },
+    { f: 554.37, ms: 260 },
+    { f: 622.25, ms: 360 },
+    { f: 554.37, ms: 260 },
+    { f: 466.16, ms: 260 },
+    { f: 415.30, ms: 300 },
+    { f: 466.16, ms: 300 },
+    { f: 415.30, ms: 460 },
 
-  // ==========================================================================
-  // 3. ลำดับทำนองท่อนฮุก "Snowman — Sia" ซิงก์กับ Subtitle
-  // ==========================================================================
-  // โน้ตท่อนฮุก Snowman (Key Db / C# Major ปรับโทนอบอุ่น)
-  const chorusSequence = [
-    // ท่อน 1: Don't cry, snowman, not in front of me
-    { f: 554.37, ms: 340, en: "Don't cry, snowman, not in front of me", th: "อย่าร้องไห้เลยนะตุ๊กตาหิมะ อย่าเสียน้ำตาต่อหน้าฉันเลย", chord: [138.59, 277.18, 349.23] },
-    { f: 622.25, ms: 340, en: "Don't cry, snowman, not in front of me", th: "อย่าร้องไห้เลยนะตุ๊กตาหิมะ อย่าเสียน้ำตาต่อหน้าฉันเลย" },
-    { f: 698.46, ms: 460, en: "Don't cry, snowman, not in front of me", th: "อย่าร้องไห้เลยนะตุ๊กตาหิมะ อย่าเสียน้ำตาต่อหน้าฉันเลย" },
-    { f: 622.25, ms: 440, en: "Don't cry, snowman, not in front of me", th: "อย่าร้องไห้เลยนะตุ๊กตาหิมะ อย่าเสียน้ำตาต่อหน้าฉันเลย" },
-    { f: 554.37, ms: 320, en: "Don't cry, snowman, not in front of me", th: "อย่าร้องไห้เลยนะตุ๊กตาหิมะ อย่าเสียน้ำตาต่อหน้าฉันเลย" },
-    { f: 466.16, ms: 320, en: "Don't cry, snowman, not in front of me", th: "อย่าร้องไห้เลยนะตุ๊กตาหิมะ อย่าเสียน้ำตาต่อหน้าฉันเลย" },
-    { f: 554.37, ms: 340, en: "Don't cry, snowman, not in front of me", th: "อย่าร้องไห้เลยนะตุ๊กตาหิมะ อย่าเสียน้ำตาต่อหน้าฉันเลย" },
-    { f: 622.25, ms: 340, en: "Don't cry, snowman, not in front of me", th: "อย่าร้องไห้เลยนะตุ๊กตาหิมะ อย่าเสียน้ำตาต่อหน้าฉันเลย" },
-    { f: 554.37, ms: 620, en: "Don't cry, snowman, not in front of me", th: "อย่าร้องไห้เลยนะตุ๊กตาหิมะ อย่าเสียน้ำตาต่อหน้าฉันเลย" },
+    // 'Cause I'm Mrs. Snow, 'til death we'll be freezing
+    { f: 415.30, ms: 260, chord: [116.54, 233.08, 349.23] },
+    { f: 466.16, ms: 260 },
+    { f: 554.37, ms: 340 },
+    { f: 554.37, ms: 260 },
+    { f: 622.25, ms: 360 },
+    { f: 554.37, ms: 260 },
+    { f: 466.16, ms: 260 },
+    { f: 415.30, ms: 300 },
+    { f: 349.23, ms: 300 },
+    { f: 415.30, ms: 460 },
 
-    // ท่อน 2: Who'll catch your tears if you can't catch me, darling?
-    { f: 554.37, ms: 340, en: "Who'll catch your tears if you can't catch me, darling?", th: "ใครจะคอยซับน้ำตาให้เธอ หากเธอไขว่คว้าฉันไว้ไม่ได้ ที่รัก?", chord: [116.54, 233.08, 349.23] },
-    { f: 622.25, ms: 340, en: "Who'll catch your tears if you can't catch me, darling?", th: "ใครจะคอยซับน้ำตาให้เธอ หากเธอไขว่คว้าฉันไว้ไม่ได้ ที่รัก?" },
-    { f: 698.46, ms: 460, en: "Who'll catch your tears if you can't catch me, darling?", th: "ใครจะคอยซับน้ำตาให้เธอ หากเธอไขว่คว้าฉันไว้ไม่ได้ ที่รัก?" },
-    { f: 622.25, ms: 440, en: "Who'll catch your tears if you can't catch me, darling?", th: "ใครจะคอยซับน้ำตาให้เธอ หากเธอไขว่คว้าฉันไว้ไม่ได้ ที่รัก?" },
-    { f: 554.37, ms: 320, en: "Who'll catch your tears if you can't catch me, darling?", th: "ใครจะคอยซับน้ำตาให้เธอ หากเธอไขว่คว้าฉันไว้ไม่ได้ ที่รัก?" },
-    { f: 466.16, ms: 320, en: "Who'll catch your tears if you can't catch me, darling?", th: "ใครจะคอยซับน้ำตาให้เธอ หากเธอไขว่คว้าฉันไว้ไม่ได้ ที่รัก?" },
-    { f: 554.37, ms: 340, en: "Who'll catch your tears if you can't catch me, darling?", th: "ใครจะคอยซับน้ำตาให้เธอ หากเธอไขว่คว้าฉันไว้ไม่ได้ ที่รัก?" },
-    { f: 466.16, ms: 340, en: "Who'll catch your tears if you can't catch me, darling?", th: "ใครจะคอยซับน้ำตาให้เธอ หากเธอไขว่คว้าฉันไว้ไม่ได้ ที่รัก?" },
-    { f: 415.30, ms: 640, en: "Who'll catch your tears if you can't catch me, darling?", th: "ใครจะคอยซับน้ำตาให้เธอ หากเธอไขว่คว้าฉันไว้ไม่ได้ ที่รัก?" },
+    // Yeah, you are my home, my home for all seasons
+    { f: 415.30, ms: 280, chord: [185.00, 277.18, 369.99] },
+    { f: 466.16, ms: 280 },
+    { f: 554.37, ms: 360 },
+    { f: 622.25, ms: 360 },
+    { f: 554.37, ms: 280 },
+    { f: 466.16, ms: 280 },
+    { f: 415.30, ms: 300 },
+    { f: 466.16, ms: 300 },
+    { f: 554.37, ms: 480 },
 
-    // ท่อน 3: If you can't catch me, darling
-    { f: 466.16, ms: 340, en: "If you can't catch me, darling...", th: "หากเธอไม่อาจรักษาฉันไว้ได้ ที่รัก...", chord: [185.00, 277.18, 369.99] },
-    { f: 554.37, ms: 340, en: "If you can't catch me, darling...", th: "หากเธอไม่อาจรักษาฉันไว้ได้ ที่รัก..." },
-    { f: 622.25, ms: 460, en: "If you can't catch me, darling...", th: "หากเธอไม่อาจรักษาฉันไว้ได้ ที่รัก..." },
-    { f: 554.37, ms: 460, en: "If you can't catch me, darling...", th: "หากเธอไม่อาจรักษาฉันไว้ได้ ที่รัก..." },
-    { f: 466.16, ms: 380, en: "If you can't catch me, darling...", th: "หากเธอไม่อาจรักษาฉันไว้ได้ ที่รัก..." },
-    { f: 415.30, ms: 720, en: "If you can't catch me, darling...", th: "หากเธอไม่อาจรักษาฉันไว้ได้ ที่รัก..." },
+    // So come on, let's go
+    { f: 466.16, ms: 340, chord: [207.65, 311.13, 415.30] },
+    { f: 554.37, ms: 340 },
+    { f: 622.25, ms: 420 },
+    { f: 698.46, ms: 580 },
 
-    // ท่อน 4: Don't cry, snowman, don't leave me this way
-    { f: 554.37, ms: 340, en: "Don't cry, snowman, don't leave me this way", th: "อย่าร้องไห้เลยตุ๊กตาหิมะ อย่าทิ้งฉันไปแบบนี้เลยนะ", chord: [207.65, 311.13, 415.30] },
-    { f: 622.25, ms: 340, en: "Don't cry, snowman, don't leave me this way", th: "อย่าร้องไห้เลยตุ๊กตาหิมะ อย่าทิ้งฉันไปแบบนี้เลยนะ" },
-    { f: 698.46, ms: 460, en: "Don't cry, snowman, don't leave me this way", th: "อย่าร้องไห้เลยตุ๊กตาหิมะ อย่าทิ้งฉันไปแบบนี้เลยนะ" },
-    { f: 622.25, ms: 440, en: "Don't cry, snowman, don't leave me this way", th: "อย่าร้องไห้เลยตุ๊กตาหิมะ อย่าทิ้งฉันไปแบบนี้เลยนะ" },
-    { f: 554.37, ms: 320, en: "Don't cry, snowman, don't leave me this way", th: "อย่าร้องไห้เลยตุ๊กตาหิมะ อย่าทิ้งฉันไปแบบนี้เลยนะ" },
-    { f: 466.16, ms: 340, en: "Don't cry, snowman, don't leave me this way", th: "อย่าร้องไห้เลยตุ๊กตาหิมะ อย่าทิ้งฉันไปแบบนี้เลยนะ" },
-    { f: 554.37, ms: 660, en: "Don't cry, snowman, don't leave me this way", th: "อย่าร้องไห้เลยตุ๊กตาหิมะ อย่าทิ้งฉันไปแบบนี้เลยนะ" },
+    // Let's go below zero, and hide from the sun
+    { f: 554.37, ms: 280, chord: [138.59, 277.18, 349.23] },
+    { f: 622.25, ms: 280 },
+    { f: 698.46, ms: 380 },
+    { f: 622.25, ms: 360 },
+    { f: 554.37, ms: 280 },
+    { f: 466.16, ms: 280 },
+    { f: 554.37, ms: 300 },
+    { f: 622.25, ms: 300 },
+    { f: 554.37, ms: 480 },
 
-    // ท่อน 5: A puddle of water can't hold me close, baby
-    { f: 554.37, ms: 340, en: "A puddle of water can't hold me close, baby", th: "เพราะแอ่งน้ำที่ละลายแล้วไม่อาจโอบกอดฉันไว้ได้ ที่รัก", chord: [138.59, 277.18, 349.23] },
-    { f: 622.25, ms: 340, en: "A puddle of water can't hold me close, baby", th: "เพราะแอ่งน้ำที่ละลายแล้วไม่อาจโอบกอดฉันไว้ได้ ที่รัก" },
-    { f: 698.46, ms: 460, en: "A puddle of water can't hold me close, baby", th: "เพราะแอ่งน้ำที่ละลายแล้วไม่อาจโอบกอดฉันไว้ได้ ที่รัก" },
-    { f: 622.25, ms: 440, en: "A puddle of water can't hold me close, baby", th: "เพราะแอ่งน้ำที่ละลายแล้วไม่อาจโอบกอดฉันไว้ได้ ที่รัก" },
-    { f: 554.37, ms: 320, en: "A puddle of water can't hold me close, baby", th: "เพราะแอ่งน้ำที่ละลายแล้วไม่อาจโอบกอดฉันไว้ได้ ที่รัก" },
-    { f: 466.16, ms: 320, en: "A puddle of water can't hold me close, baby", th: "เพราะแอ่งน้ำที่ละลายแล้วไม่อาจโอบกอดฉันไว้ได้ ที่รัก" },
-    { f: 554.37, ms: 340, en: "A puddle of water can't hold me close, baby", th: "เพราะแอ่งน้ำที่ละลายแล้วไม่อาจโอบกอดฉันไว้ได้ ที่รัก" },
-    { f: 466.16, ms: 340, en: "A puddle of water can't hold me close, baby", th: "เพราะแอ่งน้ำที่ละลายแล้วไม่อาจโอบกอดฉันไว้ได้ ที่รัก" },
-    { f: 415.30, ms: 660, en: "A puddle of water can't hold me close, baby", th: "เพราะแอ่งน้ำที่ละลายแล้วไม่อาจโอบกอดฉันไว้ได้ ที่รัก" },
+    // I'll love you forever, oh, we'll have some fun
+    { f: 554.37, ms: 280, chord: [116.54, 233.08, 349.23] },
+    { f: 622.25, ms: 280 },
+    { f: 698.46, ms: 380 },
+    { f: 622.25, ms: 360 },
+    { f: 554.37, ms: 280 },
+    { f: 466.16, ms: 280 },
+    { f: 554.37, ms: 300 },
+    { f: 466.16, ms: 300 },
+    { f: 415.30, ms: 480 },
 
-    // ท่อน 6: Can't hold me close, baby
-    { f: 466.16, ms: 360, en: "Can't hold me close, baby ❤️", th: "ไม่อาจกอดฉันไว้ใกล้ๆ ได้อีกเลย ที่รัก ❤️", chord: [138.59, 277.18, 415.30] },
-    { f: 554.37, ms: 360, en: "Can't hold me close, baby ❤️", th: "ไม่อาจกอดฉันไว้ใกล้ๆ ได้อีกเลย ที่รัก ❤️" },
-    { f: 622.25, ms: 480, en: "Can't hold me close, baby ❤️", th: "ไม่อาจกอดฉันไว้ใกล้ๆ ได้อีกเลย ที่รัก ❤️" },
-    { f: 554.37, ms: 480, en: "Can't hold me close, baby ❤️", th: "ไม่อาจกอดฉันไว้ใกล้ๆ ได้อีกเลย ที่รัก ❤️" },
-    { f: 698.46, ms: 1100, en: "Can't hold me close, baby ❄️❤️", th: "ไม่อาจกอดฉันไว้ใกล้ๆ ได้อีกเลย ที่รัก ❄️❤️" }
+    // Yes, let's hit the North Pole and live happily
+    { f: 466.16, ms: 280, chord: [185.00, 277.18, 369.99] },
+    { f: 554.37, ms: 280 },
+    { f: 622.25, ms: 380 },
+    { f: 554.37, ms: 360 },
+    { f: 466.16, ms: 280 },
+    { f: 415.30, ms: 280 },
+    { f: 466.16, ms: 300 },
+    { f: 554.37, ms: 300 },
+    { f: 466.16, ms: 480 },
+
+    // Please don't cry no tears now, it's Christmas, baby
+    { f: 415.30, ms: 280, chord: [207.65, 311.13, 415.30] },
+    { f: 466.16, ms: 280 },
+    { f: 554.37, ms: 380 },
+    { f: 466.16, ms: 340 },
+    { f: 415.30, ms: 320 },
+    { f: 349.23, ms: 340 },
+    { f: 415.30, ms: 420 },
+    { f: 554.37, ms: 900 }
   ];
 
   // ==========================================================================
-  // 4. ระบบควบคุมการเล่นแอนิเมชัน + Subtitle + เอฟเฟกต์หัวใจลอย
+  // 3. ระบบพิมพ์โค้ดทีละตัวอักษรซิงก์กับดนตรี (Code Typewriter Engine)
   // ==========================================================================
+  const codeLinesEl = document.getElementById('codeLines');
+  const codeCamera = document.getElementById('codeCamera');
+  const autocompletePopup = document.getElementById('autocompletePopup');
+  const termStatus = document.getElementById('termStatus');
   const playBtn = document.getElementById('playBtn');
   const stopBtn = document.getElementById('stopBtn');
-  const subtitleEn = document.getElementById('subtitleEn');
-  const subtitleTh = document.getElementById('subtitleTh');
-  const progressFill = document.getElementById('progressFill');
-  const snowmanWrapper = document.getElementById('snowmanWrapper');
-  const heartsContainer = document.getElementById('heartsContainer');
+  const volumeSlider = document.getElementById('volumeSlider');
 
-  let playTimer = null;
-  let heartInterval = null;
-  let isPlaying = false;
-  let stepIndex = 0;
-  let lastLineEn = '';
+  volumeSlider.addEventListener('input', (e) => {
+    masterVol = Math.max(0, Math.min(1.5, parseInt(e.target.value, 10) / 100));
+  });
 
-  function spawnFloatingHeart() {
-    const heart = document.createElement('span');
-    heart.className = 'floating-heart';
-    heart.textContent = Math.random() > 0.4 ? '❄️' : '❤️';
-    heart.style.left = `${30 + Math.random() * 40}%`;
-    heart.style.top = `${25 + Math.random() * 25}%`;
-    heartsContainer.appendChild(heart);
-    setTimeout(() => heart.remove(), 2600);
+  let isRunning = false;
+  let activeTimeouts = [];
+
+  function clearAllTimers() {
+    activeTimeouts.forEach(id => clearTimeout(id));
+    activeTimeouts = [];
   }
 
-  function stopAnimation() {
-    isPlaying = false;
-    if (playTimer) {
-      clearTimeout(playTimer);
-      playTimer = null;
-    }
-    if (heartInterval) {
-      clearInterval(heartInterval);
-      heartInterval = null;
-    }
-    snowmanWrapper.classList.remove('is-dancing');
-    playBtn.textContent = '▶ เล่นแอนิเมชัน & เพลง';
+  function resetEditor() {
+    isRunning = false;
+    clearAllTimers();
+    codeLinesEl.innerHTML = '';
+    codeCamera.classList.remove('zoom-in');
+    autocompletePopup.classList.add('hidden');
+    playBtn.textContent = '▶ Run Code & Music';
+    termStatus.textContent = 'Ready — Click "▶ Run Code & Music" to start';
   }
 
-  function startAnimation() {
-    if (isPlaying) {
-      stopAnimation();
+  function startCodeLyricShow() {
+    if (isRunning) {
+      resetEditor();
       return;
     }
 
-    isPlaying = true;
-    stepIndex = 0;
-    lastLineEn = '';
-    snowmanWrapper.classList.add('is-dancing');
-    playBtn.textContent = '⏸ หยุดชั่วคราว';
+    resetEditor();
+    isRunning = true;
+    playBtn.textContent = '⏸ Stop';
+    termStatus.textContent = 'Now playing: Sia - Snowman (mrsSnow.ts)';
 
-    spawnFloatingHeart();
-    heartInterval = setInterval(spawnFloatingHeart, 950);
+    // เล่นทำนองดนตรีตาม Timeline
+    let musicOffset = 800;
+    melodyTimeline.forEach(note => {
+      const tId = setTimeout(() => {
+        if (!isRunning) return;
+        playPianoNote(note.f, (note.ms / 1000) * 1.45, note.chord || []);
+      }, musicOffset);
+      activeTimeouts.push(tId);
+      musicOffset += note.ms;
+    });
 
-    const runStep = () => {
-      if (!isPlaying) return;
-      if (stepIndex >= chorusSequence.length) {
-        progressFill.style.width = '100%';
-        setTimeout(() => {
-          stopAnimation();
-          progressFill.style.width = '0%';
-        }, 1200);
-        return;
-      }
+    // พิมพ์โค้ดทีละบรรทัด ทีละตัวอักษร
+    let lineOffset = 0;
+    codeScriptLines.forEach((lineObj, lineIdx) => {
+      const lineStartTimer = setTimeout(() => {
+        if (!isRunning) return;
 
-      const item = chorusSequence[stepIndex];
-      playWinterPianoNote(item.f, (item.ms / 1000) * 1.45, item.chord || []);
+        // ลบไฮไลต์บรรทัดเก่า
+        document.querySelectorAll('.code-line').forEach(el => el.classList.remove('active-line'));
+        document.querySelectorAll('.cursor-caret').forEach(el => el.remove());
 
-      // อัปเดตตัวหนังสือ Subtitle เมื่อขึ้นท่อนใหม่
-      if (item.en !== lastLineEn) {
-        lastLineEn = item.en;
-        subtitleEn.textContent = item.en;
-        subtitleTh.textContent = item.th;
-        subtitleEn.classList.remove('pop');
-        void subtitleEn.offsetWidth;
-        subtitleEn.classList.add('pop');
-      }
+        // ซูมกล้องเข้า-ออกตามจังหวะ
+        if (lineObj.zoom === true) {
+          codeCamera.classList.add('zoom-in');
+        } else if (lineObj.zoom === false) {
+          codeCamera.classList.remove('zoom-in');
+        }
 
-      const percent = Math.round(((stepIndex + 1) / chorusSequence.length) * 100);
-      progressFill.style.width = `${percent}%`;
+        // แสดงกล่อง Autocomplete
+        if (lineObj.autocomplete) {
+          document.getElementById('acWord1').textContent = lineObj.autocomplete[0];
+          document.getElementById('acWord2').textContent = lineObj.autocomplete[1];
+          document.getElementById('acWord3').textContent = lineObj.autocomplete[2];
+          autocompletePopup.classList.remove('hidden');
+        } else {
+          autocompletePopup.classList.add('hidden');
+        }
 
-      stepIndex++;
-      playTimer = setTimeout(runStep, item.ms);
-    };
+        const lineDiv = document.createElement('div');
+        lineDiv.className = 'code-line active-line';
 
-    runStep();
+        const numSpan = document.createElement('span');
+        numSpan.className = 'line-num';
+        numSpan.textContent = String(lineIdx + 1).padStart(2, '0');
+        lineDiv.appendChild(numSpan);
+
+        const contentSpan = document.createElement('span');
+        lineDiv.appendChild(contentSpan);
+
+        const caret = document.createElement('span');
+        caret.className = 'cursor-caret';
+        lineDiv.appendChild(caret);
+
+        codeLinesEl.appendChild(lineDiv);
+
+        // แตกตัวอักษรทั้งหมดในบรรทัดเพื่อพิมพ์ทีละตัว
+        const charQueue = [];
+        lineObj.tokens.forEach(tok => {
+          for (const ch of tok.t) {
+            charQueue.push({ ch, cls: tok.c });
+          }
+        });
+
+        const charInterval = Math.max(22, Math.floor((lineObj.duration * 0.78) / Math.max(1, charQueue.length)));
+        charQueue.forEach((item, cIdx) => {
+          const chTimer = setTimeout(() => {
+            if (!isRunning) return;
+            const span = document.createElement('span');
+            span.className = item.cls;
+            span.textContent = item.ch;
+            contentSpan.appendChild(span);
+            if (item.ch.trim()) playKeyClick();
+          }, cIdx * charInterval);
+          activeTimeouts.push(chTimer);
+        });
+      }, lineOffset);
+
+      activeTimeouts.push(lineStartTimer);
+      lineOffset += lineObj.duration;
+    });
+
+    // จบการทำงานเมื่อครบทุกบรรทัด
+    const endTimer = setTimeout(() => {
+      if (!isRunning) return;
+      codeCamera.classList.remove('zoom-in');
+      autocompletePopup.classList.add('hidden');
+      termStatus.textContent = 'Process exited with code 0 — Snowman (Sia)';
+      playBtn.textContent = '▶ Replay';
+      isRunning = false;
+    }, lineOffset + 1200);
+    activeTimeouts.push(endTimer);
   }
 
-  playBtn.addEventListener('click', startAnimation);
-  stopBtn.addEventListener('click', () => {
-    stopAnimation();
-    progressFill.style.width = '0%';
-    subtitleEn.textContent = 'กด "▶ เล่นแอนิเมชัน & เพลง" เพื่อเริ่มชม';
-    subtitleTh.textContent = 'ท่อนฮุกเพลง Snowman พร้อมซับไตเติลและดนตรีบรรเลง';
-  });
-
-  // แตะที่ตัวตุ๊กตาหิมะโดยตรงเพื่อเริ่มเล่นหรือส่งหัวใจได้
-  snowmanWrapper.addEventListener('click', () => {
-    spawnFloatingHeart();
-    if (!isPlaying) startAnimation();
-  });
+  playBtn.addEventListener('click', startCodeLyricShow);
+  stopBtn.addEventListener('click', resetEditor);
 });
