@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Snowman — Sia (Winter Animation & Subtitle)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2309152b'/%3E%3Ccircle cx='50' cy='64' r='22' fill='%23f8fafc'/%3E%3Ccircle cx='50' cy='36' r='15' fill='%23ffffff'/%3E%3Cpolygon points='50,36 66,39 50,42' fill='%23f97316'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+  <!-- ฉากหิมะตกและดวงดาว (Canvas Animation) -->
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- แถบควบคุมด้านบน -->
+  <header class="top-bar">
+    <div class="brand-badge">
+      <span class="snow-dot"></span>
+      <span>SNOWMAN — SIA // WINTER ANIMATION</span>
+    </div>
+
+    <div class="controls-group">
+      <button class="btn-main" id="playBtn">▶ เล่นแอนิเมชัน & เพลง</button>
+      <button class="btn-sub" id="stopBtn">■ หยุด</button>
+
+      <label class="vol-box" title="ปรับระดับเสียง">
+        <span id="volIcon">🔊</span>
+        <input type="range" id="volumeSlider" min="0" max="150" value="100">
+        <span id="volLabel">100%</span>
+      </label>
+    </div>
+  </header>
+
+  <!-- เวทีแอนิเมชันตุ๊กตาหิมะ -->
+  <main class="stage-container">
+    <div class="moon-glow" aria-hidden="true"></div>
+
+    <!-- ตัวละครตุ๊กตาหิมะ (Animated SVG) -->
+    <div class="snowman-wrapper" id="snowmanWrapper">
+      <div class="hearts-container" id="heartsContainer"></div>
+
+      <svg class="snowman-svg" viewBox="0 0 260 300" width="250" height="290">
+        <!-- เงาบนพื้นหิมะ -->
+        <ellipse cx="130" cy="276" rx="76" ry="12" fill="rgba(2, 6, 23, 0.45)"/>
+
+        <!-- กิ่งไม้แขนซ้ายและขวา -->
+        <g class="arm-left">
+          <path d="M74 175 L26 142 M42 153 L30 132 M48 157 L24 156" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="arm-right">
+          <path d="M186 175 L234 142 M218 153 L230 132 M212 157 L236 156" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+        </g>
+
+        <!-- ลำตัวช่วงล่าง -->
+        <circle cx="130" cy="208" r="64" fill="url(#snowBodyGrad)"/>
+        <!-- กระดุมถ่านหิน -->
+        <circle cx="130" cy="184" r="5" fill="#1e293b"/>
+        <circle cx="130" cy="206" r="5" fill="#1e293b"/>
+        <circle cx="130" cy="228" r="5" fill="#1e293b"/>
+
+        <!-- ส่วนหัวและผ้าพันคอ -->
+        <g class="snowman-head-group">
+          <circle cx="130" cy="116" r="44" fill="url(#snowHeadGrad)"/>
+
+          <!-- แก้มชมพูระเรื่อ -->
+          <ellipse cx="106" cy="122" rx="7" ry="4.5" fill="rgba(244, 63, 94, 0.38)"/>
+          <ellipse cx="154" cy="122" rx="7" ry="4.5" fill="rgba(244, 63, 94, 0.38)"/>
+
+          <!-- ดวงตา (กระพริบได้) -->
+          <g class="eyes-group">
+            <circle cx="114" cy="108" r="4.8" fill="#0f172a"/>
+            <circle cx="115.5" cy="106.5" r="1.5" fill="#ffffff"/>
+            <circle cx="146" cy="108" r="4.8" fill="#0f172a"/>
+            <circle cx="147.5" cy="106.5" r="1.5" fill="#ffffff"/>
+          </g>
+
+          <!-- จมูกแครอท -->
+          <polygon points="130,114 162,121 130,125" fill="#f97316"/>
+
+          <!-- รอยยิ้ม -->
+          <path d="M115 133 Q130 144 145 133" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+
+          <!-- หมวกทรงสูงสีดำคาดริบบิ้นแดง -->
+          <g class="hat-group">
+            <ellipse cx="130" cy="76" rx="44" ry="8" fill="#1e293b"/>
+            <rect x="104" y="34" width="52" height="42" rx="6" fill="#0f172a"/>
+            <rect x="104" y="64" width="52" height="9" fill="#ef4444"/>
+          </g>
+        </g>
+
+        <!-- ผ้าพันคอสีแดงอบอุ่น -->
+        <path d="M90 150 Q130 164 170 150" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="round"/>
+        <path class="scarf-tail" d="M152 154 Q168 184 158 214" fill="none" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
+
+        <defs>
+          <radialGradient id="snowBodyGrad" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="75%" stop-color="#e2e8f0"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
+          </radialGradient>
+          <radialGradient id="snowHeadGrad" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="80%" stop-color="#f1f5f9"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- เนินหิมะด้านล่าง -->
+    <div class="snow-hill"></div>
+
+    <!-- กล่องแสดง Subtitle ท่อนฮุกเพลง Snowman - Sia -->
+    <section class="subtitle-stage" aria-live="polite">
+      <div class="song-meta-tag">❄️ Chorus • Snowman — Sia</div>
+      <div class="subtitle-en" id="subtitleEn">กด "▶ เล่นแอนิเมชัน & เพลง" เพื่อเริ่มชม</div>
+      <div class="subtitle-th" id="subtitleTh">ท่อนฮุกเพลง Snowman พร้อมซับไตเติลและดนตรีบรรเลง</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
