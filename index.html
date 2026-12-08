@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>snowman.ts — Sia (Code Lyric Animation)</title>
+  <title>snowman.ts — Sia (Camera Movement & Real Audio)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231e1e1e'/%3E%3Ctext x='50' y='64' font-family='monospace' font-weight='900' font-size='42' fill='%2338bdf8' text-anchor='middle'%3ETS%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
-  <!-- หน้าต่างจำลอง VS Code Editor -->
-  <div class="vscode-window">
+  <!-- ตัวเล่นไฟล์เพลงจริง (โหลด snowman.mp3 อัตโนมัติ หรือเลือกไฟล์จากเครื่องได้) -->
+  <audio id="realAudioPlayer" src="snowman.mp3" preload="auto"></audio>
 
-    <!-- แถบ Tab ด้านบน -->
+  <div class="vscode-window">
     <div class="editor-tabs">
       <div class="tab active">
         <span class="ts-badge">TS</span>
@@ -25,24 +25,24 @@
       </div>
 
       <div class="tab-controls">
+        <label class="btn-file" for="audioFileInput" title="เลือกไฟล์เพลง Snowman.mp3 จากเครื่อง">📂 เลือกไฟล์เพลง</label>
+        <input type="file" id="audioFileInput" accept="audio/*">
         <button class="btn-run" id="playBtn">▶ Run Code & Music</button>
         <button class="btn-stop" id="stopBtn">■</button>
-        <input type="range" id="volumeSlider" min="0" max="150" value="100" title="Volume">
+        <input type="range" id="volumeSlider" min="0" max="100" value="100" title="Volume">
       </div>
     </div>
 
-    <!-- Breadcrumb Path -->
     <div class="breadcrumb-bar">
-      <span>WINTER_CITY</span> › <span>src</span> › <span>snowman.ts</span> › <span class="fn-icon">ƒ</span> <span>mrsSnow</span>
+      <div><span>WINTER_CITY</span> › <span>src</span> › <span>snowman.ts</span> › <span class="fn-icon">ƒ</span> <span>mrsSnow</span></div>
+      <div class="audio-badge" id="audioSourceLabel">🎵 Audio: snowman.mp3 (หรือเลือกไฟล์เอง)</div>
     </div>
 
-    <!-- พื้นที่พิมพ์โค้ด (Code Editor Area) -->
     <div class="editor-main" id="editorMain">
       <div class="code-camera" id="codeCamera">
         <div class="code-lines" id="codeLines"></div>
       </div>
 
-      <!-- กล่อง Autocomplete แบบในวิดีโอ -->
       <div class="autocomplete-popup hidden" id="autocompletePopup">
         <div class="ac-item selected"><span class="ac-icon">abc</span> <span id="acWord1">forever</span></div>
         <div class="ac-item"><span class="ac-icon">abc</span> <span id="acWord2">freezing</span></div>
@@ -50,7 +50,6 @@
       </div>
     </div>
 
-    <!-- หน้าต่าง Terminal ด้านล่าง -->
     <div class="terminal-panel">
       <div class="terminal-tabs">
         <span>PROBLEMS</span>
@@ -60,12 +59,11 @@
       </div>
       <div class="terminal-body" id="terminalBody">
         <div class="term-line">WINTER_CITY - (main) $ <span class="cmd-text">node snowman.js</span></div>
-        <div class="term-status" id="termStatus">Ready — Click "▶ Run Code & Music" to start</div>
+        <div class="term-status" id="termStatus">Ready — กด "▶ Run Code & Music" หรือเลือกไฟล์เพลง MP3 ของคุณ</div>
       </div>
     </div>
-
   </div>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
