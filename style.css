@@ -1,0 +1,336 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 18%, #172a4f 0%, #091224 55%, #040812 100%);
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+#snowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* TOP HEADER */
+.top-bar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  background: rgba(9, 18, 36, 0.72);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #bae6fd;
+  letter-spacing: 0.05em;
+}
+
+.snow-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8;
+}
+
+.controls-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-main {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+  transition: transform 0.12s ease;
+}
+
+.btn-main:hover {
+  transform: translateY(-1px);
+}
+
+.btn-sub {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+  padding: 8px 13px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vol-box {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 6px 12px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.vol-box input[type="range"] {
+  width: 72px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+#volLabel {
+  font-family: 'Courier New', monospace;
+  font-weight: 800;
+  min-width: 36px;
+}
+
+/* STAGE & SNOWMAN ANIMATION */
+.stage-container {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 16px 16px 28px;
+}
+
+.moon-glow {
+  position: absolute;
+  top: 7%;
+  right: 14%;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef9c3 0%, #fde047 55%, rgba(253, 224, 71, 0) 100%);
+  box-shadow: 0 0 65px rgba(254, 240, 138, 0.45);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.snowman-wrapper {
+  position: relative;
+  z-index: 15;
+  margin-bottom: -18px;
+  transform-origin: bottom center;
+  animation: idleSway 4s ease-in-out infinite;
+}
+
+.snowman-wrapper.is-dancing {
+  animation: danceGroove 1.3s ease-in-out infinite;
+}
+
+@keyframes idleSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes danceGroove {
+  0%, 100% { transform: rotate(-4deg) translateY(0) scaleY(1); }
+  25% { transform: rotate(0deg) translateY(-7px) scaleY(1.03); }
+  50% { transform: rotate(4deg) translateY(0) scaleY(0.98); }
+  75% { transform: rotate(0deg) translateY(-7px) scaleY(1.03); }
+}
+
+.snowman-head-group {
+  transform-origin: 130px 145px;
+  animation: headTilt 3.2s ease-in-out infinite;
+}
+
+@keyframes headTilt {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.eyes-group {
+  transform-origin: 130px 108px;
+  animation: blinkEyes 4.5s infinite;
+}
+
+@keyframes blinkEyes {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+.scarf-tail {
+  transform-origin: 152px 154px;
+  animation: scarfFlutter 2.2s ease-in-out infinite;
+}
+
+@keyframes scarfFlutter {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-9deg); }
+}
+
+.arm-left {
+  transform-origin: 74px 175px;
+  animation: waveLeft 2.8s ease-in-out infinite;
+}
+
+.arm-right {
+  transform-origin: 186px 175px;
+  animation: waveRight 2.8s ease-in-out infinite;
+}
+
+@keyframes waveLeft {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes waveRight {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-7deg); }
+}
+
+/* หัวใจอุ่นๆ ลอยขึ้นตอนเพลงเล่น */
+.hearts-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 1.25rem;
+  animation: heartFloatUp 2.6s ease-out forwards;
+}
+
+@keyframes heartFloatUp {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* เนินหิมะพื้นล่าง */
+.snow-hill {
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  right: -10%;
+  height: 175px;
+  background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 65%, #94a3b8 100%);
+  border-radius: 50% 50% 0 0 / 60px 60px 0 0;
+  box-shadow: 0 -10px 35px rgba(255, 255, 255, 0.22);
+  z-index: 12;
+}
+
+/* SUBTITLE STAGE */
+.subtitle-stage {
+  position: relative;
+  z-index: 25;
+  width: 100%;
+  max-width: 720px;
+  background: rgba(7, 15, 32, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 18px;
+  padding: 16px 22px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.song-meta-tag {
+  align-self: center;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 99px;
+}
+
+.subtitle-en {
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
+  min-height: 1.9rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.subtitle-en.pop {
+  transform: scale(1.04);
+}
+
+.subtitle-th {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #bae6fd;
+  min-height: 1.4rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #f472b6);
+  transition: width 0.25s linear;
+}
+
+@media (max-width: 600px) {
+  .subtitle-en {
+    font-size: 1.12rem;
+  }
+  .subtitle-th {
+    font-size: 0.85rem;
+  }
+  .snowman-svg {
+    width: 210px;
+    height: 245px;
+  }
+}
